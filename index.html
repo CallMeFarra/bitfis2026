@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BYTEFEST 2026</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            teal: { DEFAULT: '#1D9A8A', dark: '#157A6E', light: '#4DBFB0', pale: '#E0F5F2' },
+            cream: { DEFAULT: '#F5F0E8', dark: '#E8E0CC' },
+            navy: '#0D2233',
+            accent: '#FFD166',
+            coral: '#FF6B6B',
+          },
+          fontFamily: {
+            display: ['"Baloo 2"', 'cursive'],
+            body: ['Nunito', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+</head>
+<body class="font-body bg-cream overflow-x-hidden">
+
+  <!-- ✦ FLOATING DECO SHAPES -->
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+    <div class="deco-blob blob-1"></div>
+    <div class="deco-blob blob-2"></div>
+    <div class="deco-blob blob-3"></div>
+    <div class="star-field"></div>
+  </div>
+
+  <!-- ═══════════════════════════════════════ NAVBAR ═══════════════════════════════════════ -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="logo-mark font-display font-800 text-navy flex flex-col leading-none select-none">
+        <span class="text-xl font-extrabold tracking-tight">BYTEFEST</span>
+        <span class="text-sm font-bold text-teal">2026</span>
+      </div>
+
+      <!-- Desktop nav -->
+      <ul class="hidden md:flex items-center gap-8 font-semibold text-navy">
+        <li><a href="#beranda" class="nav-link">Beranda</a></li>
+        <li><a href="#tentang" class="nav-link">Tentang</a></li>
+        <li><a href="#lomba" class="nav-link">Lomba</a></li>
+        <li><a href="#timeline" class="nav-link">Timeline</a></li>
+        <li><a href="#faq" class="nav-link">FAQ</a></li>
+        <li><a href="#daftar" class="btn-primary text-sm px-5 py-2">Daftar Sekarang</a></li>
+      </ul>
+
+      <!-- Hamburger -->
+      <button id="menu-btn" class="md:hidden flex flex-col gap-1.5 p-2" aria-label="Menu">
+        <span class="ham-line"></span>
+        <span class="ham-line"></span>
+        <span class="ham-line"></span>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="mobile-menu-panel hidden md:hidden">
+      <div class="mobile-menu-bg">
+        <div class="flex justify-between items-center px-6 py-4 border-b-2 border-white/20">
+          <div class="font-display font-extrabold text-white text-xl">BYTEFEST <span class="text-accent">2026</span></div>
+          <button id="close-menu" class="text-white text-2xl">✕</button>
+        </div>
+        <ul class="px-6 py-6 flex flex-col gap-4">
+          <li><a href="#beranda" class="mobile-nav-link"><span class="mobile-icon">🏠</span> Beranda</a></li>
+          <li><a href="#tentang" class="mobile-nav-link"><span class="mobile-icon">ℹ️</span> Tentang</a></li>
+          <li><a href="#lomba" class="mobile-nav-link"><span class="mobile-icon">🏆</span> Lomba</a></li>
+          <li><a href="#timeline" class="mobile-nav-link"><span class="mobile-icon">📅</span> Timeline</a></li>
+          <li><a href="#faq" class="mobile-nav-link"><span class="mobile-icon">❓</span> FAQ</a></li>
+        </ul>
+        <div class="px-6 pb-6">
+          <a href="#daftar" class="btn-primary block text-center">Daftar Sekarang</a>
+        </div>
+        <div class="flex justify-center gap-6 pb-6 text-white/70">
+          <a href="#" class="hover:text-accent transition-colors">Instagram</a>
+          <a href="#" class="hover:text-accent transition-colors">Twitter</a>
+          <a href="#" class="hover:text-accent transition-colors">YouTube</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════ HERO ═══════════════════════════════════════ -->
+  <section id="beranda" class="relative min-h-screen flex items-center pt-24 pb-16 px-6 z-10">
+    <div class="max-w-6xl mx-auto w-full grid md:grid-cols-2 gap-12 items-center">
+      <div class="hero-text">
+        <div class="badge-pill mb-4">🎉 Festival Teknologi & Kreativitas</div>
+        <h1 class="font-display font-extrabold text-navy leading-tight mb-4">
+          <span class="text-5xl md:text-7xl block">Apa itu</span>
+          <span class="text-6xl md:text-8xl text-teal stroke-text block">BYTEFEST?</span>
+        </h1>
+        <p class="text-navy/70 text-lg leading-relaxed mb-8 max-w-md">
+          BYTEFEST adalah festival teknologi dan kreativitas yang menghadirkan lomba, workshop, dan talkshow untuk pelajar &amp; mahasiswa.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="#tentang" class="btn-primary">Tentang BYTEFEST →</a>
+          <a href="#lomba" class="btn-outline">Lihat Lomba</a>
+        </div>
+
+        <!-- Mini stats -->
+        <div class="flex gap-6 mt-10">
+          <div class="stat-chip">
+            <span class="stat-num">5+</span>
+            <span class="stat-label">Kategori Lomba</span>
+          </div>
+          <div class="stat-chip">
+            <span class="stat-num">IDR 999M</span>
+            <span class="stat-label">Total Hadiah</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Illustration area -->
+      <div class="hero-illus relative flex justify-center items-center">
+        <div class="illus-card">
+          <div class="illus-inner">
+            <!-- Anime-style code monitor illustration via CSS/SVG -->
+            <svg viewBox="0 0 320 280" class="w-full max-w-sm mx-auto" xmlns="http://www.w3.org/2000/svg">
+              <!-- Monitor -->
+              <rect x="40" y="30" width="240" height="170" rx="16" fill="#1D9A8A" stroke="#0D2233" stroke-width="4"/>
+              <rect x="52" y="42" width="216" height="146" rx="10" fill="#E0F5F2"/>
+              <!-- Code lines -->
+              <rect x="70" y="65" width="80" height="8" rx="4" fill="#1D9A8A" opacity=".6"/>
+              <rect x="70" y="82" width="120" height="8" rx="4" fill="#0D2233" opacity=".4"/>
+              <rect x="70" y="99" width="60" height="8" rx="4" fill="#1D9A8A" opacity=".5"/>
+              <rect x="70" y="116" width="140" height="8" rx="4" fill="#0D2233" opacity=".3"/>
+              <rect x="70" y="133" width="90" height="8" rx="4" fill="#1D9A8A" opacity=".6"/>
+              <rect x="70" y="150" width="70" height="8" rx="4" fill="#FFD166" opacity=".7"/>
+              <!-- Big code symbol -->
+              <text x="200" y="165" font-size="72" font-weight="900" fill="#1D9A8A" opacity=".15" font-family="monospace">&lt;/&gt;</text>
+              <!-- Cursor blink -->
+              <rect x="158" y="147" width="3" height="18" rx="1" fill="#1D9A8A" class="cursor-blink"/>
+              <!-- Monitor stand -->
+              <rect x="145" y="200" width="30" height="20" rx="2" fill="#0D2233" opacity=".5"/>
+              <rect x="115" y="218" width="90" height="8" rx="4" fill="#0D2233" opacity=".5"/>
+              <!-- Deco sparkles -->
+              <text x="18" y="60" font-size="22">✦</text>
+              <text x="282" y="45" font-size="16">★</text>
+              <text x="10" y="200" font-size="14">◆</text>
+              <text x="295" y="195" font-size="18">✦</text>
+              <!-- Trophy -->
+              <text x="30" y="250" font-size="32">🏆</text>
+              <text x="240" y="250" font-size="28">🚀</text>
+            </svg>
+          </div>
+        </div>
+        <!-- Floating badges -->
+        <div class="float-badge float-badge-top-right">🌟 Innovation</div>
+        <div class="float-badge float-badge-bottom-left">💡 Creativity</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════ WHO CAN JOIN ═══════════════════════════════════════ -->
+  <section class="relative z-10 py-16 px-6">
+    <div class="max-w-4xl mx-auto">
+      <div class="section-card">
+        <h2 class="section-title text-center mb-10">Who Can Join?</h2>
+        <div class="grid grid-cols-2 md:grid-cols-2 gap-6">
+          <div class="join-card">
+            <div class="join-icon">🎓</div>
+            <h3 class="join-label">MAHASISWA</h3>
+            <p class="join-desc">Semua mahasiswa aktif di seluruh Indonesia</p>
+          </div>
+          <div class="join-card">
+            <div class="join-icon">📚</div>
+            <h3 class="join-label">SISWA</h3>
+            <p class="join-desc">Siswa SMA/SMK/sederajat di seluruh Indonesia</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════ TENTANG ═══════════════════════════════════════ -->
+  <section id="tentang" class="relative z-10 py-16 px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div>
+          <div class="badge-pill mb-4">📖 Tentang Kami</div>
+          <h2 class="font-display font-extrabold text-navy text-4xl md:text-5xl leading-tight mb-6">
+            Tentang<br/><span class="text-teal">BYTEFEST</span>
+          </h2>
+          <div class="fancy-divider mb-6"></div>
+          <h3 class="font-display font-bold text-2xl text-navy mb-3">Apa itu BYTEFEST?</h3>
+          <p class="text-navy/70 leading-relaxed mb-8">
+            BYTEFEST adalah festival teknologi yang menjadi wadah bagi pelajar dan mahasiswa untuk berkompetisi, berkolaborasi, dan berinovasi di bidang teknologi dan kreatif.
+          </p>
+          <div class="flex flex-col gap-4">
+            <div class="feature-item">
+              <div class="feature-icon">🏅</div>
+              <div>
+                <h4 class="font-bold text-navy">Kompetisi Seru</h4>
+                <p class="text-navy/60 text-sm">Berbagai lomba menarik dengan hadiah total ratusan juta rupiah.</p>
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon">⭐</div>
+              <div>
+                <h4 class="font-bold text-navy">Pengalaman Berharga</h4>
+                <p class="text-navy/60 text-sm">Tingkatkan skill dan portofolio kamu bersama para ahli di bidangnya.</p>
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon">🌐</div>
+              <div>
+                <h4 class="font-bold text-navy">Jaringan Luas</h4>
+                <p class="text-navy/60 text-sm">Bertemu talenta terbaik dari berbagai sekolah &amp; kampus di seluruh Indonesia.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-6">
+          <div class="visi-card">
+            <h3 class="font-display font-bold text-2xl text-white mb-3">🔭 Visi</h3>
+            <p class="text-white/90 leading-relaxed">Menjadi festival teknologi terbesar yang menginspirasi generasi muda untuk berinovasi.</p>
+          </div>
+          <div class="misi-card">
+            <h3 class="font-display font-bold text-2xl text-navy mb-3">🎯 Misi</h3>
+            <ul class="text-navy/70 space-y-2">
+              <li class="flex gap-2 items-start"><span class="text-teal font-bold">→</span> Menyediakan wadah kompetisi berkualitas</li>
+              <li class="flex gap-2 items-start"><span class="text-teal font-bold">→</span> Mendorong kreativitas dan inovasi</li>
+              <li class="flex gap-2 items-start"><span class="text-teal font-bold">→</span> Membangun komunitas teknologi positif</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════ LOMBA ═══════════════════════════════════════ -->
+  <section id="lomba" class="relative z-10 py-16 px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-12">
+        <div class="badge-pill mb-4">🏆 Kompetisi</div>
+        <h2 class="font-display font-extrabold text-navy text-4xl md:text-5xl mb-3">LOMBA</h2>
+        <p class="text-navy/60 text-lg">Pilih kategori lomba yang ingin kamu ikuti!</p>
+        <div class="fancy-divider mx-auto mt-4"></div>
+      </div>
+
+      <!-- Filter tabs -->
+      <div class="flex flex-wrap justify-center gap-3 mb-10" id="filter-tabs">
+        <button class="filter-tab active" data-filter="all">Semua</button>
+        <button class="filter-tab" data-filter="web">Web</button>
+        <button class="filter-tab" data-filter="design">Design</button>
+        <button class="filter-tab" data-filter="mobile">Mobile</button>
+        <button class="filter-tab" data-filter="game">Game</button>
+        <button class="filter-tab" data-filter="data">Data</button>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" id="lomba-grid">
+        <div class="lomba-card" data-category="web">
+          <div class="lomba-icon-wrap" style="--icon-color: #1D9A8A;">
+            <span class="lomba-icon-emoji">⌨️</span>
+          </div>
+          <div class="flex-1">
+            <h3 class="font-display font-bold text-navy text-lg mb-1">Web Development</h3>
+            <p class="text-navy/60 text-sm">Buat aplikasi web terbaik versi kamu!</p>
+          </div>
+          <button class="lomba-arrow" onclick="openModal('web')">›</button>
+        </div>
+
+        <div class="lomba-card" data-category="design">
+          <div class="lomba-icon-wrap" style="--icon-color: #157A6E;">
+            <span class="lomba-icon-emoji">🎨</span>
+          </div>
+          <div class="flex-1">
+            <h3 class="font-display font-bold text-navy text-lg mb-1">UI/UX Design</h3>
+            <p class="text-navy/60 text-sm">Tampilkan ide kreatifmu dalam desain yang inovatif!</p>
+          </div>
+          <button class="lomba-arrow" onclick="openModal('design')">›</button>
+        </div>
+
+        <div class="lomba-card" data-category="mobile">
+          <div class="lomba-icon-wrap" style="--icon-color: #4DBFB0;">
+            <span class="lomba-icon-emoji">📱</span>
+          </div>
+          <div class="flex-1">
+            <h3 class="font-display font-bold text-navy text-lg mb-1">Mobile Development</h3>
+            <p class="text-navy/60 text-sm">Kembangkan aplikasi mobile yang bermanfaat!</p>
+          </div>
+          <button class="lomba-arrow" onclick="openModal('mobile')">›</button>
+        </div>
+
+        <div class="lomba-card" data-category="game">
+          <div class="lomba-icon-wrap" style="--icon-color: #FFD166;">
+            <span class="lomba-icon-emoji">🎮</span>
+          </div>
+          <div class="flex-1">
+            <h3 class="font-display font-bold text-navy text-lg mb-1">Game Development</h3>
+            <p class="text-navy/60 text-sm">Ciptakan game seru dan menarik!</p>
+          </div>
+          <button class="lomba-arrow" onclick="openModal('game')">›</button>
+        </div>
+
+        <div class="lomba-card" data-category="data">
+          <div class="lomba-icon-wrap" style="--icon-color: #1D9A8A;">
+            <span class="lomba-icon-emoji">📊</span>
+          </div>
+          <div class="flex-1">
+            <h3 class="font-display font-bold text-navy text-lg mb-1">Data Science</h3>
+            <p class="text-navy/60 text-sm">Ubah data menjadi solusi inovatif!</p>
+          </div>
+          <button class="lomba-arrow" onclick="openModal('data')">›</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════ DETAIL LOMBA MODAL ═══════════════════════════════════════ -->
+  <div id="lomba-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4">
+    <div class="modal-overlay absolute inset-0 bg-navy/60 backdrop-blur-sm" onclick="closeModal()"></div>
+    <div class="modal-card relative max-w-lg w-full">
+      <button class="absolute top-4 right-4 text-navy/50 hover:text-navy text-2xl font-bold" onclick="closeModal()">✕</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════ TIMELINE ═══════════════════════════════════════ -->
+  <section id="timeline" class="relative z-10 py-16 px-6">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-12">
+        <div class="badge-pill mb-4">📅 Jadwal</div>
+        <h2 class="font-display font-extrabold text-navy text-4xl md:text-5xl mb-3">Timeline Umum</h2>
+        <div class="fancy-divider mx-auto mt-4"></div>
+      </div>
+
+      <div class="timeline-wrap">
+        <div class="timeline-item">
+          <div class="timeline-dot active"></div>
+          <div class="timeline-content">
+            <h3 class="font-bold text-navy text-lg">Pendaftaran</h3>
+            <p class="text-teal font-semibold">1 Jan – 31 Jan 2026</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <h3 class="font-bold text-navy text-lg">Seleksi</h3>
+            <p class="text-teal font-semibold">1 Feb – 15 Feb 2026</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <h3 class="font-bold text-navy text-lg">Pengumuman Finalis</h3>
+            <p class="text-teal font-semibold">20 Feb 2026</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot special"></div>
+          <div class="timeline-content">
+            <h3 class="font-bold text-navy text-lg">Grand Final</h3>
+            <p class="text-teal font-semibold">10 Mar 2026</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════ SPONSOR ═══════════════════════════════════════ -->
+  <section class="relative z-10 py-12 px-6">
+    <div class="max-w-4xl mx-auto text-center">
+      <p class="text-navy/50 font-semibold mb-6 uppercase tracking-widest text-sm">Sponsor (Opsional)</p>
+      <div class="flex flex-wrap justify-center gap-6 items-center">
+        <div class="sponsor-logo">LOGO</div>
+        <div class="sponsor-logo">LOGO</div>
+        <div class="sponsor-logo">LOGO</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════ FAQ ═══════════════════════════════════════ -->
+  <section id="faq" class="relative z-10 py-16 px-6">
+    <div class="max-w-3xl mx-auto">
+      <div class="text-center mb-12">
+        <div class="badge-pill mb-4">❓ Pertanyaan</div>
+        <h2 class="font-display font-extrabold text-navy text-4xl md:text-5xl mb-3">FAQ</h2>
+        <div class="fancy-divider mx-auto mt-4"></div>
+      </div>
+
+      <!-- Search -->
+      <div class="faq-search mb-8">
+        <input type="text" id="faq-search-input" placeholder="Cari pertanyaan..." class="faq-search-input" oninput="filterFaq(this.value)"/>
+        <span class="faq-search-icon">🔍</span>
+      </div>
+
+      <div class="flex flex-col gap-3" id="faq-list">
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>Apa itu BYTEFEST?</span>
+            <span class="faq-chevron">∨</span>
+          </button>
+          <div class="faq-answer">
+            BYTEFEST adalah festival teknologi dan kreativitas yang menghadirkan lomba, workshop, dan talkshow untuk pelajar dan mahasiswa di seluruh Indonesia.
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>Siapa saja yang bisa ikut?</span>
+            <span class="faq-chevron">∨</span>
+          </button>
+          <div class="faq-answer">
+            BYTEFEST terbuka untuk siswa SMA/SMK/sederajat dan mahasiswa aktif di seluruh Indonesia.
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>Bagaimana cara mendaftar?</span>
+            <span class="faq-chevron">∨</span>
+          </button>
+          <div class="faq-answer">
+            Klik tombol "Daftar Sekarang" dan isi formulir pendaftaran online. Tim BYTEFEST akan menghubungi kamu melalui email setelah pendaftaran berhasil.
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>Apakah lomba berbayar?</span>
+            <span class="faq-chevron">∨</span>
+          </button>
+          <div class="faq-answer">
+            Informasi mengenai biaya pendaftaran akan diumumkan lebih lanjut. Pantau terus media sosial kami untuk update terbaru!
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>Kapan pelaksanaan BYTEFEST 2026?</span>
+            <span class="faq-chevron">∨</span>
+          </button>
+          <div class="faq-answer">
+            Grand Final BYTEFEST 2026 akan dilaksanakan pada 10 Maret 2026. Pendaftaran dibuka mulai 1 Januari – 31 Januari 2026.
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>Bagaimana jika ada pertanyaan lain?</span>
+            <span class="faq-chevron">∨</span>
+          </button>
+          <div class="faq-answer">
+            Kamu bisa menghubungi kami melalui email di <strong>contact@bytefest.id</strong> atau melalui media sosial resmi BYTEFEST.
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact box -->
+      <div class="contact-box mt-10">
+        <div class="flex items-center gap-4">
+          <span class="text-4xl">🎧</span>
+          <div>
+            <p class="font-bold text-navy text-lg">Masih ada pertanyaan?</p>
+            <p class="text-navy/60">Hubungi kami di <a href="mailto:contact@bytefest.id" class="text-teal font-bold underline">contact@bytefest.id</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════ CTA / DAFTAR ═══════════════════════════════════════ -->
+  <section id="daftar" class="relative z-10 py-20 px-6">
+    <div class="max-w-3xl mx-auto">
+      <div class="cta-card text-center">
+        <div class="text-5xl mb-4">🚀</div>
+        <h2 class="font-display font-extrabold text-white text-4xl md:text-5xl mb-4">Siap Ikutan?</h2>
+        <p class="text-white/80 text-lg mb-8">Daftarkan dirimu sekarang dan tunjukkan kemampuan terbaikmu di BYTEFEST 2026!</p>
+        <a href="#" class="btn-cta">Daftar Sekarang ✦</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════ FOOTER ═══════════════════════════════════════ -->
+  <footer class="relative z-10 bg-navy py-8 px-6 text-center">
+    <div class="font-display font-extrabold text-white text-xl mb-2">BYTEFEST <span class="text-teal">2026</span></div>
+    <div class="flex justify-center gap-6 mb-4">
+      <a href="#" class="footer-social">Instagram</a>
+      <a href="#" class="footer-social">Twitter</a>
+      <a href="#" class="footer-social">YouTube</a>
+      <a href="#" class="footer-social">Email</a>
+    </div>
+    <p class="text-white/40 text-sm">© BYTEFEST 2026. All rights reserved.</p>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
